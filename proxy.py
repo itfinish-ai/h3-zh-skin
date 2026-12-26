@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import http.client
+import json
 import os
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -16,6 +17,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+import hud
 HOP_BY_HOP = {
     "connection", "keep-alive", "proxy-authenticate", "proxy-authorization",
     "te", "trailers", "transfer-encoding", "upgrade", "content-length",
@@ -23,6 +27,7 @@ HOP_BY_HOP = {
 INJECT = (
     b'    <link rel="stylesheet" href="/__h3skin/theme.css" />\n'
     b'    <script src="/__h3skin/skin.js"></script>\n'
+    b'    <script src="/__h3skin/hud.js"></script>\n'
 )
 
 
@@ -48,6 +53,9 @@ class SkinHandler(BaseHTTPRequestHandler):
         self._proxy()
 
     def do_POST(self):
+        if urlsplit(self.path).path.startswith("/__h3skin/api/"):
+            self._skin_post()
+            return
         self._proxy()
 
     def do_PUT(self):
@@ -64,8 +72,15 @@ class SkinHandler(BaseHTTPRequestHandler):
 
     def _serve_skin(self, head=False):
         path = urlsplit(self.path).path
+        if path == "/__h3skin/api/host":
+            self._send_json(200, hud.host_snapshot(), head=head)
+            return True
+        if path == "/__h3skin/api/models":
+            self._send_json(200, hud.models_payload(), head=head)
+            return True
         files = {
             "/__h3skin/skin.js": ("skin.js", "text/javascript; charset=utf-8"),
+            "/__h3skin/hud.js": ("hud.js", "text/javascript; charset=utf-8"),
             "/__h3skin/theme.css": ("theme.css", "text/css; charset=utf-8"),
             "/__h3skin/health": (None, "application/json; charset=utf-8"),
         }
@@ -90,6 +105,32 @@ class SkinHandler(BaseHTTPRequestHandler):
             self.wfile.write(data)
         self.close_connection = True
         return True
+
+    def _send_json(self, status, obj, head=False):
+        data = (json.dumps(obj, ensure_ascii=False) + "\n").encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        if not head:
+            self.wfile.write(data)
+        self.close_connection = True
+
+    def _skin_post(self):
+        path = urlsplit(self.path).path
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
+        except Exception as exc:
+            self._send_json(400, {"ok": False, "error": f"无效 JSON：{exc}"})
+            return
+        if path == "/__h3skin/api/models/download":
+            status, obj = hud.start_download(body.get("items"))
+            self._send_json(status, obj)
+            return
+        self._send_json(404, {"ok": False, "error": "unknown skin API"})
 
     def _proxy(self):
         path = self.path
@@ -178,7 +219,7 @@ def main():
     ap.add_argument("--upstream-port", type=int, default=8188)
     ap.add_argument("--check", action="store_true", help="只检查皮肤文件与代理配置，不启动")
     args = ap.parse_args()
-    for name in ("skin.js", "theme.css", "proxy.py"):
+    for name in ("skin.js", "hud.js", "theme.css", "proxy.py", "hud.py"):
         if not (ROOT / name).is_file():
             raise SystemExit(f"缺少皮肤文件：{ROOT / name}")
     if args.check:

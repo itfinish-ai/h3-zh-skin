@@ -205,6 +205,14 @@
     "Set the width and height yourself (snapped to multiples of 32).": "自行设置宽高（自动对齐到 32 的倍数）。",
     "Reset resolution, steps, LoRA, and speedups to lossless defaults": "将分辨率、步数、LoRA 与加速项重置为无损默认值",
 
+    // ---------- HUD model dock titles ----------
+    "MiniMax H3 (official, ComfyUI int8)": "MiniMax H3 官方版（ComfyUI INT8）",
+    "MiniMax H3 INT4 SVDQuant (4-bit + rank-32 BF16, 36 GB Mac)": "MiniMax H3 INT4 SVDQuant（4 位 + rank-32 BF16，适用 36GB Mac）",
+    "MiniMax H3 Image (6-step single-frame T2I/I2I, int8)": "MiniMax H3 Image（6 步单帧文生图／图生图，INT8）",
+    "FastH3 Omni (8-step distilled, text + references)": "FastH3 Omni（8 步蒸馏，支持文本与参考素材）",
+    "FastH3 Omni INT4 SVDQuant (8-step, 36 GB Mac)": "FastH3 Omni INT4 SVDQuant（8 步，适用 36GB Mac）",
+    "Singularity v2 (H3 ref2va fine-tune, int8)": "Singularity v2（H3 Ref2VA 微调版，INT8）",
+
     // ---------- title tooltips ----------
     "Turbo 480p (~5-6 min on M4 Max): 832×480, 3-step Taomate LoRA, Fast VAE, Spark-H3 top-K 32": "Turbo 480p（M4 Max 约 5–6 分钟）：832×480、Taomate 3 步 LoRA、Fast VAE、Spark-H3 top-K 32",
     "Fast draft: 640×384 -> 2× latent upscale (1280×768) with 0 high-res refine steps, 4-step FlashGen, Fast VAE": "快速草稿：640×384 → 2× 潜空间放大至 1280×768，0 步高分辨率精修，FlashGen 4 步，Fast VAE",
