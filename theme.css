@@ -1,0 +1,187 @@
+/* 青瓷 · 汉化皮肤 for h3-rs-mlx Web Studio
+   只覆盖主题变量与少量外观，不改变原程序布局和功能。 */
+:root,
+:host {
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC",
+    "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "PingFang SC", ui-monospace, Menlo, Consolas, monospace;
+
+  /* 玄青 / 墨玉底色：比原版更偏青蓝 */
+  --color-ink-950: #061217;
+  --color-ink-900: #0a1c22;
+  --color-ink-850: #10272e;
+  --color-ink-800: #17343c;
+  --color-ink-750: #1d424a;
+  --color-ink-700: #28535c;
+  --color-ink-600: #3a6b73;
+  --color-ink-500: #6b9298;
+  --color-ink-400: #8fb3b8;
+  --color-ink-300: #b9d0d2;
+  --color-ink-200: #d6e6e5;
+  --color-ink-100: #f0f9f6;
+
+  /* 青瓷主色 + 珊瑚强调色 */
+  --color-accent: #5fe3cf;
+  --color-accent-strong: #16b8a2;
+  --color-glow: #ff8792;
+  --color-rec: #ff7588;
+  --color-ok: #59e3a1;
+  --color-warn: #ffd166;
+  --color-pic: #ffb580;
+  --color-vid: #73c9ff;
+  --color-aud: #61e3d1;
+}
+
+html {
+  background: #061217;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #061217 !important;
+  background-image:
+    radial-gradient(1200px 540px at -8% -15%, rgba(22, 184, 162, 0.16), transparent 64%),
+    radial-gradient(1000px 480px at 108% 0%, rgba(255, 135, 146, 0.10), transparent 62%),
+    radial-gradient(900px 600px at 50% 120%, rgba(18, 86, 100, 0.18), transparent 68%) !important;
+  background-attachment: fixed !important;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 顶栏：墨玉玻璃 + 青瓷细线 */
+body > div > div > header {
+  background: linear-gradient(90deg, rgba(10, 28, 34, 0.96), rgba(15, 40, 47, 0.91) 55%, rgba(10, 28, 34, 0.96)) !important;
+  border-bottom-color: rgba(95, 227, 207, 0.22) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.24), inset 0 -1px 0 rgba(95, 227, 207, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+/* 面板和卡片：轻微青瓷边光与圆角统一 */
+section {
+  border-radius: 14px !important;
+}
+
+section > div:first-child {
+  color: #a8d9d4;
+}
+
+/* 输入框：深色玉纸 + 青瓷聚焦环 */
+textarea,
+input[type="number"],
+input[type="text"],
+select {
+  font-family: var(--font-sans) !important;
+  caret-color: var(--color-accent) !important;
+}
+
+textarea {
+  line-height: 1.72 !important;
+  letter-spacing: 0.02em;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 1px rgba(95, 227, 207, 0.45), 0 0 24px rgba(22, 184, 162, 0.10);
+}
+
+textarea::placeholder {
+  color: #678e94 !important;
+}
+
+/* 按钮：中文更紧凑，保留原有状态反馈 */
+button {
+  font-family: var(--font-sans) !important;
+  text-underline-offset: 3px;
+}
+
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active {
+  transform: translateY(0.5px);
+}
+
+/* 中文标签不再被英文大写规则改变技术名词大小写（LoRA / SVDQuant 等） */
+.uppercase {
+  text-transform: none !important;
+  letter-spacing: 0.04em !important;
+}
+
+section > div:first-child span {
+  white-space: nowrap;
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d5a63;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4b9190;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::selection {
+  background: rgba(95, 227, 207, 0.32);
+  color: #ffffff;
+}
+
+/* 注入的中文皮肤徽标 */
+#h3-zh-skin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 135, 146, 0.38);
+  border-radius: 999px;
+  color: #ffd5d8;
+  background: linear-gradient(135deg, rgba(255, 135, 146, 0.17), rgba(95, 227, 207, 0.10));
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  user-select: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 16px rgba(255, 135, 146, 0.07);
+}
+
+#h3-zh-skin-badge::before {
+  content: "印";
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  color: #062026;
+  background: linear-gradient(145deg, #ffb1a3, #ff7f8e);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/* 中文标签更容易扫读；空的英文微标签保持原样 */
+@media (prefers-reduced-motion: no-preference) {
+  #h3-zh-skin-badge {
+    animation: h3-zh-badge-in 0.45s ease-out both;
+  }
+}
+
+@keyframes h3-zh-badge-in {
+  from { transform: translateY(-3px); }
+  to   { transform: translateY(0); }
+}
