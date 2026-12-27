@@ -4,16 +4,8 @@
 
 ![青瓷汉化皮肤预览](preview.png)
 
-## 立即使用
 
-**原生地址（未翻译）：** http://127.0.0.1:8188/
-**中文皮肤地址：** http://127.0.0.1:8189/
 
-当前两个服务都已启动。以后需要重启时：
-
-```bash
-# 终端 1：原程序（如果尚未运行）
-h3 serve --model h3 --lora flashgen-4step --addr 127.0.0.1:8188
 
 # 终端 2：中文皮肤网关
 ~/.local/bin/h3-zh-skin
@@ -29,11 +21,6 @@ mkdir -p ~/.local/bin
 ln -sf "$PWD/start.sh" ~/.local/bin/h3-zh-skin
 ```
 
-代理默认监听 `127.0.0.1:8189`，上游默认 `127.0.0.1:8188`。可用环境变量 `H3_SKIN_PORT` / `H3_SKIN_UPSTREAM_PORT` 或 `proxy.py --listen-port/--upstream-port` 改动。端口与皮肤文件自检：
-
-```bash
-python3 proxy.py --check
-```
 
 ## 这套皮肤做了什么
 
